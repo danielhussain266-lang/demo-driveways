@@ -1,0 +1,26 @@
+# Clinic demos
+
+One template (`clinic/build.js`, `css/`, `js/`), one folder per business under `clinic/sites/<name>/`:
+`site.config.js` (brand, contact, wording), `treatments.json` (categories and treatments with price rows),
+`treatment-details.json` (descriptions, facts, FAQs) and `images/`.
+
+## Build one
+`node build.js clinic <name>` builds `dist/`. `node build.js clinics` builds every site except `edgbaston` under one address.
+
+## Adding a new demo
+0. (Optional) Agent: copy `clinic/clinic-demo-builder.agent.md` to `.claude/agents/clinic-demo-builder.md` to have Claude Code run steps 1 to 3 as a named agent.
+1. Read the prospect's own site: treatments, prices, wording, logo, photos, contact, booking system.
+   Use only what they publish. Leave a price off if they don't publish one ("Price on consultation").
+2. Copy the closest folder in `clinic/sites/` and fill in `site.config.js`, `treatments.json`, `treatment-details.json`, `images/`.
+   Check whether their booking page can be embedded (no frame-blocking); if not, set `BOOKING_EMBED: false`.
+   If they have no online booking, set `BOOKING_MODE: "request"`.
+3. `node build.js clinic <name>`, serve `dist/`, look at the home, treatments, a detail page and book page on a phone and desktop.
+4. Commit to a branch, open a PR, merge to `main` (only after the owner says yes).
+5. Create a Cloudflare Pages project `<name>-demo` (build command `node build.js clinic <name>`, output `dist`, branch `main`).
+   By hand in the dashboard, or `CLOUDFLARE_API_TOKEN=... node scripts/create-pages-project.js <name>-demo <name>`.
+6. `node scripts/check-demo.js https://<name>-demo.pages.dev --expect "Business name"`.
+
+## Always flag to the owner
+Ratings and years not taken from the business's own site; clinical wording and claims (all theirs, need their sign-off);
+regulated items (prescription-only medicines, logos of regulators and professional bodies); stock photos; anything that is
+a live booking system (real bookings are possible).
