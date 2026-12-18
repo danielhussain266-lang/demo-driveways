@@ -382,6 +382,30 @@ footer.site-footer { background: var(--surface-alt); color: var(--muted); paddin
 .footer-grid a:hover { color: var(--warm-dk); }
 .footer-bottom { margin-top: 3rem; padding-top: 1.6rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; font-size: .78rem; color: var(--muted); }
 
+/* FAQ accordion (native details/summary — no JS needed) */
+.faq-list { max-width: 48rem; margin-top: 2.6rem; display: grid; gap: .9rem; }
+.faq-item { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+.faq-item summary {
+  list-style: none; cursor: pointer; padding: 1.1rem 1.4rem; display: flex; align-items: center;
+  justify-content: space-between; gap: 1rem; font-family: var(--font-head); font-weight: 700; font-size: .98rem; color: var(--navy);
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary .plus { flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%; background: var(--warm-tint); color: var(--warm-dk); display: grid; place-items: center; font-size: 1.1rem; line-height: 1; transition: transform .2s ease; }
+.faq-item[open] summary .plus { transform: rotate(45deg); }
+.faq-item p { padding: 0 1.4rem 1.2rem; color: var(--muted); font-size: .92rem; max-width: 60ch; }
+
+/* floating WhatsApp button — WhatsApp's own brand green is kept deliberately,
+   as a universally recognised utility affordance separate from the site's brand palette */
+.whatsapp-float {
+  position: fixed; right: 1.4rem; bottom: 1.4rem; z-index: 60;
+  width: 56px; height: 56px; border-radius: 50%; background: #25D366; color: #fff;
+  display: grid; place-items: center; box-shadow: 0 10px 28px rgba(0,0,0,.28);
+  transition: transform .15s ease;
+}
+.whatsapp-float:hover { transform: scale(1.07); }
+.whatsapp-float svg { width: 28px; height: 28px; }
+@media (max-width: 560px) { .whatsapp-float { right: 1rem; bottom: 1rem; width: 50px; height: 50px; } .whatsapp-float svg { width: 25px; height: 25px; } }
+
 /* utility */
 .center { text-align: center; }
 .mx-auto { margin-left: auto; margin-right: auto; }
