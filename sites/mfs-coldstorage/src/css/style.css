@@ -44,24 +44,9 @@
   --max-w: 1240px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --surface:   #0B1620;
-    --card:      #101E2B;
-    --border:    #203241;
-    --ink:       #E7EDF2;
-    --muted:     #93A6B4;
-    --white:     #101E2B;
-  }
-}
-:root[data-theme="dark"] {
-  --surface:   #0B1620;
-  --card:      #101E2B;
-  --border:    #203241;
-  --ink:       #E7EDF2;
-  --muted:     #93A6B4;
-  --white:     #101E2B;
-}
+/* This is a fixed-brand marketing site, not a themeable artifact —
+   it intentionally does not follow the visitor's OS dark/light
+   preference, so there is no prefers-color-scheme override here. */
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -79,10 +64,6 @@ h1, h2, h3, h4 {
   text-wrap: balance;
   margin: 0;
   letter-spacing: -0.01em;
-}
-:root[data-theme="dark"] h1, :root[data-theme="dark"] h2, :root[data-theme="dark"] h3, :root[data-theme="dark"] h4 { color: var(--ink); }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) h1, :root:not([data-theme="light"]) h2, :root:not([data-theme="light"]) h3, :root:not([data-theme="light"]) h4 { color: var(--ink); }
 }
 p { margin: 0; }
 a { color: inherit; text-decoration: none; }
