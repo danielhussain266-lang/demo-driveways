@@ -181,24 +181,19 @@ nav.main-nav a:hover, nav.main-nav a.active { color: var(--white); border-bottom
 .hero-ctas { margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap; }
 .hero-ctas .btn-outline { background: transparent; border-color: var(--navy); color: var(--navy); }
 .hero-ctas .btn-outline:hover { background: var(--navy); color: var(--white); }
-.hero-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.2rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--border); max-width: 42rem; }
-.hero-stats .stat b { display: block; font-family: var(--font-head); font-size: 1.7rem; font-weight: 800; color: var(--warm-dk); font-variant-numeric: tabular-nums; }
-.hero-stats .stat span { font-size: .78rem; color: var(--muted); }
-.hero-photo-card {
-  position: absolute; width: 210px; z-index: 2; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-md);
-  border: 3px solid var(--white);
+.hero-stats {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 1.2rem; margin-top: 2.6rem; max-width: 34rem;
+  background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow);
+  padding: 1.3rem 1.4rem;
 }
-.hero-photo-card img { width: 100%; height: 130px; object-fit: cover; }
-.hero-photo-card .cap { background: var(--navy); color: var(--white); font-family: var(--font-head); font-weight: 700; font-size: .76rem; padding: .55rem .7rem; }
-.hero-photo-card.pc1 { top: -1.5rem; right: 19%; transform: rotate(-3deg); }
-.hero-photo-card.pc2 { bottom: -2rem; right: 2%; transform: rotate(2deg); }
+.hero-stats .stat b { display: block; font-family: var(--font-head); font-size: 1.5rem; font-weight: 800; color: var(--warm-dk); font-variant-numeric: tabular-nums; }
+.hero-stats .stat span { font-size: .74rem; color: var(--muted); }
 @media (max-width: 920px) {
-  .hero-photo-card { display: none; }
   .hero::after { content: none; }
   .hero { padding: 2.6rem 0 2.6rem; }
   .hero-grid { grid-template-columns: 1fr; gap: 2.2rem; }
   .hero h1 { max-width: none; }
-  .hero-stats { max-width: none; margin-top: 2.2rem; padding-top: 1.6rem; }
+  .hero-stats { max-width: none; margin-top: 2.2rem; }
 }
 @media (max-width: 480px) {
   .hero-stats { grid-template-columns: 1fr 1fr; gap: 1.4rem 1rem; }
@@ -398,13 +393,20 @@ footer.site-footer { background: var(--surface-alt); color: var(--muted); paddin
    as a universally recognised utility affordance separate from the site's brand palette */
 .whatsapp-float {
   position: fixed; right: 1.4rem; bottom: 1.4rem; z-index: 60;
-  width: 56px; height: 56px; border-radius: 50%; background: #25D366; color: #fff;
-  display: grid; place-items: center; box-shadow: 0 10px 28px rgba(0,0,0,.28);
+  display: flex; align-items: center; gap: .55rem;
+  padding: .75rem 1.3rem .75rem .9rem; border-radius: 999px; background: #25D366; color: #fff;
+  font-family: var(--font-head); font-weight: 700; font-size: .92rem;
+  box-shadow: 0 10px 28px rgba(0,0,0,.28);
   transition: transform .15s ease;
 }
-.whatsapp-float:hover { transform: scale(1.07); }
-.whatsapp-float svg { width: 28px; height: 28px; }
-@media (max-width: 560px) { .whatsapp-float { right: 1rem; bottom: 1rem; width: 50px; height: 50px; } .whatsapp-float svg { width: 25px; height: 25px; } }
+.whatsapp-float:hover { transform: scale(1.04); }
+.whatsapp-float .wa-icon { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.18); display: grid; place-items: center; flex: 0 0 auto; }
+.whatsapp-float svg { width: 20px; height: 20px; }
+@media (max-width: 560px) {
+  .whatsapp-float { right: 1rem; bottom: 1rem; padding: .6rem 1rem .6rem .6rem; }
+  .whatsapp-float .wa-icon { width: 30px; height: 30px; }
+  .whatsapp-float svg { width: 17px; height: 17px; }
+}
 
 /* utility */
 .center { text-align: center; }
