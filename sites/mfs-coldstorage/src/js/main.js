@@ -44,3 +44,37 @@ document.querySelectorAll(".quote-form").forEach(form => {
     if (btn) { btn.textContent = "Enquiry sent — we'll be in touch"; btn.disabled = true; }
   });
 });
+
+// WhatsApp widget: opens an in-page panel first; only sending (a quick
+// reply or a typed message) hands off to an actual WhatsApp chat
+const waToggle = document.getElementById("wa-toggle");
+const waPanel = document.getElementById("wa-panel");
+const waClose = document.getElementById("wa-close");
+const waForm = document.getElementById("wa-form");
+const waInput = document.getElementById("wa-input");
+const WA_NUMBER = "441922722300";
+
+function openWhatsApp(text) {
+  window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+}
+
+if (waToggle && waPanel) {
+  waToggle.addEventListener("click", () => {
+    const isOpen = !waPanel.hidden;
+    waPanel.hidden = isOpen;
+    waToggle.setAttribute("aria-expanded", String(!isOpen));
+    if (!isOpen) waInput?.focus();
+  });
+  waClose?.addEventListener("click", () => {
+    waPanel.hidden = true;
+    waToggle.setAttribute("aria-expanded", "false");
+  });
+  document.querySelectorAll(".wa-chip").forEach(chip => {
+    chip.addEventListener("click", () => openWhatsApp(chip.dataset.msg));
+  });
+  waForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const text = waInput.value.trim();
+    if (text) openWhatsApp(text);
+  });
+}
