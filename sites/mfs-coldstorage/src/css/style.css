@@ -248,7 +248,7 @@ section { padding: 5rem 0; }
 }
 .division-card::before { content:""; position:absolute; inset:0; background: linear-gradient(0deg, rgba(6,19,37,.92) 10%, rgba(6,19,37,.35) 70%); }
 .division-card > * { position: relative; z-index: 1; }
-.division-card .tag { font-family: var(--font-head); font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ice-mid); }
+.division-card .tag { font-family: var(--font-head); font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--warm); }
 .division-card h3 { color: var(--white); font-size: 1.5rem; margin-top: .5rem; }
 .division-card p { color: rgba(255,255,255,.82); font-size: .92rem; margin-top: .6rem; max-width: 36ch; }
 .division-card .btn { margin-top: 1.3rem; width: fit-content; }
@@ -300,6 +300,8 @@ section { padding: 5rem 0; }
 .cta-band h2 { color: var(--white); font-size: clamp(1.5rem,2.8vw,2.1rem); max-width: 26ch; margin: 0 auto; }
 .cta-band p { color: rgba(255,255,255,.78); margin-top: .8rem; max-width: 50ch; margin-left: auto; margin-right: auto; }
 .cta-band .hero-ctas { justify-content: center; margin-top: 1.8rem; }
+.cta-band .hero-ctas .btn-outline { background: transparent; border-color: rgba(255,255,255,.5); color: var(--white); }
+.cta-band .hero-ctas .btn-outline:hover { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.8); }
 
 /* contact */
 .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 2.5rem; margin-top: 2.6rem; }
