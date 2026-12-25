@@ -223,10 +223,9 @@ section { padding: 5rem 0; }
   transition: transform .2s ease, box-shadow .2s ease;
 }
 .service-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
-.service-card-photo { width: 100%; height: 140px; object-fit: cover; object-position: center; display: block; border-bottom: 3px solid var(--brand); }
+.service-card-photo { width: 100%; height: 190px; object-fit: cover; object-position: center; display: block; border-bottom: 3px solid var(--brand); }
 .service-card-photo-left { object-position: left center; }
 .service-card-body { padding: 1.5rem 1.5rem 1.7rem; display: flex; flex-direction: column; gap: .9rem; flex: 1; }
-.service-card .icon { width: 44px; height: 44px; border-radius: var(--radius); background: var(--ice); color: var(--brand-dk); display: grid; place-items: center; }
 .service-card h3 { font-size: 1.08rem; }
 .service-card p { color: var(--muted); font-size: .9rem; }
 .service-card .link { margin-top: auto; font-family: var(--font-head); font-weight: 700; font-size: .84rem; color: var(--accent-dk); display: flex; align-items: center; gap: .4rem; }
