@@ -402,8 +402,8 @@ footer.site-footer { background: var(--surface-alt); color: var(--muted); paddin
   box-shadow: 0 20px 56px rgba(6,19,37,.28); overflow: hidden; border: 1px solid var(--border);
 }
 .wa-panel-head { background: #25D366; color: #fff; padding: .9rem 1rem; display: flex; align-items: center; gap: .7rem; }
-.wa-panel-head .wa-icon { background: rgba(255,255,255,.2); }
-.wa-panel-head .wa-icon svg { width: 18px; height: 18px; }
+.wa-panel-head .wa-icon { background: var(--white); padding: 5px; }
+.wa-panel-head .wa-icon img { width: 100%; height: 100%; object-fit: contain; }
 .wa-panel-head div { flex: 1; min-width: 0; }
 .wa-panel-head strong { display: block; font-family: var(--font-head); font-size: .9rem; }
 .wa-panel-head span { display: block; font-size: .74rem; opacity: .9; }
