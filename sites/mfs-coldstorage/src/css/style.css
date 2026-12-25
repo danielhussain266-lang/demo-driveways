@@ -217,7 +217,7 @@ section { padding: 5rem 0; }
 .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap; }
 
 /* service cards */
-.service-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4rem; margin-top: 2.6rem; }
+.service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; margin-top: 2.6rem; }
 @media (max-width: 1000px) { .service-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 620px) { .service-grid { grid-template-columns: 1fr; } }
 .service-card {
