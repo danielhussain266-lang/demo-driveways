@@ -354,6 +354,15 @@ section { padding: 5rem 0; }
 .split-feature.reverse .img-col { order: 2; }
 .img-col { aspect-ratio: 4/3; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow); background: var(--navy-mid); }
 .img-col img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; box-shadow: none; }
+.price-table { max-width: 32rem; margin-top: 2rem; border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; background: var(--card); }
+.price-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 1.4rem; border-bottom: 1px solid var(--border); }
+.price-row:last-child { border-bottom: none; }
+.price-row span { color: var(--ink); font-size: .95rem; }
+.price-row b { font-family: var(--font-head); font-size: 1.05rem; color: var(--navy); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.price-row.total { background: var(--surface-alt); }
+.price-row.total b { color: var(--warm-dk); }
+.price-note { font-size: .82rem; color: var(--muted); margin-top: .9rem; max-width: 32rem; }
+
 .check-list { list-style: none; margin: 1.4rem 0 0; padding: 0; display: grid; gap: .7rem; }
 .check-list li { display: flex; gap: .65rem; align-items: flex-start; font-size: .94rem; }
 .check-list svg { flex: 0 0 auto; margin-top: 3px; color: var(--warm); }
