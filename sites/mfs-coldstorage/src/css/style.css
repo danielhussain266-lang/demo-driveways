@@ -163,8 +163,8 @@ nav.main-nav a:hover, nav.main-nav a.active { color: var(--navy); border-bottom-
 .hero::after {
   content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 62%;
   background: linear-gradient(135deg, rgba(8,28,52,.82) 0%, rgba(8,28,52,.6) 100%), url('/sites/mfs-coldstorage/images/real-facility-exterior.jpg');
-  background-size: cover; background-position: center;
-  clip-path: polygon(34% 0, 100% 0, 100% 100%, 0% 100%);
+  background-size: cover; background-position: center top;
+  clip-path: polygon(16% 0, 100% 0, 100% 100%, 0% 100%);
   pointer-events: none; z-index: 0;
 }
 .hero .container { position: relative; z-index: 1; }
