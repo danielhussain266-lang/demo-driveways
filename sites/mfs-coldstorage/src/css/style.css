@@ -176,7 +176,12 @@ nav.main-nav a:hover, nav.main-nav a.active { color: var(--navy); border-bottom-
 .hero-ctas .btn-outline:hover { background: var(--navy); color: var(--white); }
 @media (max-width: 920px) {
   .hero::after { content: none; }
-  .hero { padding: 2.6rem 0 2.6rem; }
+  .hero { padding: 0 0 2.6rem; }
+  .hero::before {
+    content: ""; display: block; width: 100%; height: 260px; margin-bottom: 1.8rem;
+    background: linear-gradient(135deg, rgba(8,28,52,.78) 0%, rgba(8,28,52,.5) 100%), url('/sites/mfs-coldstorage/images/real-facility-exterior.jpg');
+    background-size: cover; background-position: center top;
+  }
   .hero-grid { grid-template-columns: 1fr; gap: 2.2rem; }
   .hero h1 { max-width: none; }
 }
