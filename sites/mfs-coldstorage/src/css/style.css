@@ -225,8 +225,7 @@ section { padding: 5rem 0; }
   display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
   gap: 5rem; margin-top: 2.6rem; padding: 1.5rem 0;
 }
-.logo-strip img { height: 130px; width: auto; max-width: 280px; object-fit: contain; filter: grayscale(1); opacity: .65; transition: filter .2s, opacity .2s; }
-.logo-strip img:hover { filter: grayscale(0); opacity: 1; }
+.logo-strip img { height: 130px; width: auto; max-width: 280px; object-fit: contain; }
 @media (max-width: 600px) { .logo-strip { gap: 2.6rem; } .logo-strip img { height: 90px; } }
 
 .division-split { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; margin-top: 2.6rem; }
