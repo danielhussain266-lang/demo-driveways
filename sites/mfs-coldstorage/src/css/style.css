@@ -221,6 +221,14 @@ section { padding: 5rem 0; }
 .service-card .link { margin-top: auto; font-family: var(--font-head); font-weight: 700; font-size: .84rem; color: var(--accent-dk); display: flex; align-items: center; gap: .4rem; }
 
 /* two-division split */
+.logo-strip {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: 3.5rem; margin-top: 2.6rem; padding: 1rem 0;
+}
+.logo-strip img { height: 64px; width: auto; max-width: 180px; object-fit: contain; filter: grayscale(1); opacity: .65; transition: filter .2s, opacity .2s; }
+.logo-strip img:hover { filter: grayscale(0); opacity: 1; }
+@media (max-width: 600px) { .logo-strip { gap: 2.2rem; } .logo-strip img { height: 48px; } }
+
 .division-split { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; margin-top: 2.6rem; }
 @media (max-width: 860px) { .division-split { grid-template-columns: 1fr; } }
 .division-card {
