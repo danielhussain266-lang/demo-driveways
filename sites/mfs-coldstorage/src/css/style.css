@@ -118,7 +118,7 @@ header.site-header {
 }
 .nav-row { display: flex; align-items: center; justify-content: space-between; height: 84px; gap: 2rem; }
 .brand { display: flex; align-items: center; }
-.brand-logo { height: 42px; width: auto; flex: 0 0 auto; object-fit: contain; }
+.brand-logo { height: 56px; width: auto; flex: 0 0 auto; object-fit: contain; }
 
 nav.main-nav { display: flex; align-items: center; gap: 2.1rem; }
 nav.main-nav a {
@@ -147,7 +147,7 @@ nav.main-nav a:hover, nav.main-nav a.active { color: var(--navy); border-bottom-
   .nav-phone span.txt { display: none; }
   .nav-cta .btn-primary { display: none; }
   .nav-cta-mobile { display: inline-flex; margin-top: .6rem; align-self: flex-start; }
-  .brand-logo { height: 34px; }
+  .brand-logo { height: 42px; }
 }
 @media (max-width: 400px) {
   .nav-phone { display: none; }
