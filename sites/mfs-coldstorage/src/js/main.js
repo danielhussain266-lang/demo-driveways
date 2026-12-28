@@ -36,12 +36,33 @@ if (formToggleBtns.length && quoteForm) {
   });
 }
 
-// Quote forms: placeholder submit handler (no backend wired yet)
+// Quote forms: send via FormSubmit.co (static site, no backend of our own)
+const FORM_ENDPOINT = "https://formsubmit.co/ajax/info@mfscoldstorage.co.uk";
 document.querySelectorAll(".quote-form").forEach(form => {
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const btn = form.querySelector("button[type=submit]");
-    if (btn) { btn.textContent = "Enquiry sent — we'll be in touch"; btn.disabled = true; }
+    const note = form.querySelector(".form-note");
+    const kindLabel = form.dataset.kind === "construction" ? "Construction Enquiry" : "Storage Enquiry";
+    const data = new FormData(form);
+    data.set("_subject", `New ${kindLabel} — MFS Cold Storage Website`);
+    data.set("_template", "table");
+    data.set("_captcha", "false");
+    data.set("enquiry_type", kindLabel);
+
+    if (note) note.textContent = "";
+    if (btn) { btn.disabled = true; btn.textContent = "Sending…"; }
+
+    fetch(FORM_ENDPOINT, { method: "POST", body: data, headers: { Accept: "application/json" } })
+      .then(res => { if (!res.ok) throw new Error("Request failed"); return res.json(); })
+      .then(() => {
+        if (btn) btn.textContent = "Enquiry sent — we'll be in touch";
+        form.reset();
+      })
+      .catch(() => {
+        if (btn) { btn.disabled = false; btn.textContent = "Send Enquiry"; }
+        if (note) note.textContent = `Something went wrong sending that — please call us on ${form.dataset.phone || "the number above"} instead.`;
+      });
   });
 });
 

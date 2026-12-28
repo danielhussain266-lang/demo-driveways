@@ -196,6 +196,8 @@ nav.main-nav a:hover, nav.main-nav a.active { color: var(--navy); border-bottom-
 }
 .quote-form input:focus, .quote-form select:focus, .quote-form textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
 .quote-form button { margin-top: .3rem; width: 100%; justify-content: center; }
+.quote-form .form-note { margin: 0; font-size: .82rem; color: #c0392b; text-align: center; }
+.quote-form .form-note:empty { display: none; }
 
 /* ---- sections ---- */
 section { padding: 5rem 0; }
