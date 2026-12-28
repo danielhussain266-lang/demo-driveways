@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mfscoldstorage.co.uk/sitemap.xml
