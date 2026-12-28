@@ -52,7 +52,7 @@ const waPanel = document.getElementById("wa-panel");
 const waClose = document.getElementById("wa-close");
 const waForm = document.getElementById("wa-form");
 const waInput = document.getElementById("wa-input");
-const WA_NUMBER = "441922722300";
+const WA_NUMBER = "447857853102";
 
 function openWhatsApp(text) {
   window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
