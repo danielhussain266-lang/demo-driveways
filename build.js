@@ -21,9 +21,20 @@ if (process.argv[2] === "salon" || process.env.SITE === "salon") {
 }
 
 // `node build.js clinic` (or SITE=clinic) builds only the clinic draft, at the site root.
+// With no site name (or "edgbaston") it builds the redesigned Edgbaston draft (clinic/v2), which is
+// what edgbaston-wellness-demo.pages.dev serves. Any other name builds that clinic's own site.
 if (process.argv[2] === "clinic" || process.env.SITE === "clinic") {
   fs.rmSync(DIST, { recursive: true, force: true });
-  require("./clinic/build.js").build({ dist: DIST, base: "", site: process.argv[3] || process.env.CLINIC_SITE || "edgbaston" });
+  const clinicSite = process.argv[3] || process.env.CLINIC_SITE || "edgbaston";
+  if (clinicSite === "edgbaston") require("./clinic/v2/build.js").build({ dist: DIST, base: "" });
+  else require("./clinic/build.js").build({ dist: DIST, base: "", site: clinicSite });
+  return;
+}
+
+// `node build.js clinic-classic` builds the earlier Edgbaston draft (the look before the redesign).
+if (process.argv[2] === "clinic-classic" || process.env.SITE === "clinic-classic") {
+  fs.rmSync(DIST, { recursive: true, force: true });
+  require("./clinic/build.js").build({ dist: DIST, base: "", site: "edgbaston" });
   return;
 }
 

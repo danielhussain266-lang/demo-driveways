@@ -29,6 +29,7 @@ a live booking system (real bookings are possible).
 
 `clinic/v2/` is a second, redesigned look for the Edgbaston draft. It reads the same treatments, prices, wording and photographs from `clinic/sites/edgbaston/`, so nothing is copied, and it does not change the existing build.
 
+- `node build.js clinic` (no site name) now builds this redesign, so the existing Edgbaston Cloudflare project serves it. `node build.js clinic-v2` does the same. The earlier look is still available as `node build.js clinic-classic`.
 - Build it: `node build.js clinic-v2` (output in `dist/`). Preview: `cd dist && python3 -m http.server 4311`, then open http://localhost:4311/
-- Cloudflare Pages (if hosted): build command `node build.js clinic-v2`, output directory `dist`.
+- Cloudflare Pages: the Edgbaston project's build command stays `node build.js clinic`, output directory `dist`.
 - Design files: `clinic/v2/css/tokens.css` (colours, type, spacing), `base.css`, `site.css`; markup in `clinic/v2/build.js`; behaviour in `clinic/v2/js/site.js`.
