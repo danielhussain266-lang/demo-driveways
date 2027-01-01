@@ -24,3 +24,11 @@ One template (`clinic/build.js`, `css/`, `js/`), one folder per business under `
 Ratings and years not taken from the business's own site; clinical wording and claims (all theirs, need their sign-off);
 regulated items (prescription-only medicines, logos of regulators and professional bodies); stock photos; anything that is
 a live booking system (real bookings are possible).
+
+## Redesign of the Edgbaston draft (v2)
+
+`clinic/v2/` is a second, redesigned look for the Edgbaston draft. It reads the same treatments, prices, wording and photographs from `clinic/sites/edgbaston/`, so nothing is copied, and it does not change the existing build.
+
+- Build it: `node build.js clinic-v2` (output in `dist/`). Preview: `cd dist && python3 -m http.server 4311`, then open http://localhost:4311/
+- Cloudflare Pages (if hosted): build command `node build.js clinic-v2`, output directory `dist`.
+- Design files: `clinic/v2/css/tokens.css` (colours, type, spacing), `base.css`, `site.css`; markup in `clinic/v2/build.js`; behaviour in `clinic/v2/js/site.js`.

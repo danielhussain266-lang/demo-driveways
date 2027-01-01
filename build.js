@@ -27,6 +27,14 @@ if (process.argv[2] === "clinic" || process.env.SITE === "clinic") {
   return;
 }
 
+// `node build.js clinic-v2` builds the redesigned Edgbaston draft (clinic/v2), which reads the
+// same treatments and photos as clinic/sites/edgbaston. It does not change the live version.
+if (process.argv[2] === "clinic-v2" || process.env.SITE === "clinic-v2") {
+  fs.rmSync(DIST, { recursive: true, force: true });
+  require("./clinic/v2/build.js").build({ dist: DIST, base: "" });
+  return;
+}
+
 // `node build.js clinics` builds every clinic demo except Edgbaston (which has its
 // own project) into one site: /midland-skin/, /the-look/, /authentic-aesthetics/.
 if (process.argv[2] === "clinics" || process.env.SITE === "clinics") {
