@@ -33,3 +33,11 @@ a live booking system (real bookings are possible).
 - Build it: `node build.js clinic-v2` (output in `dist/`). Preview: `cd dist && python3 -m http.server 4311`, then open http://localhost:4311/
 - Cloudflare Pages: the Edgbaston project's build command stays `node build.js clinic`, output directory `dist`.
 - Design files: `clinic/v2/css/tokens.css` (colours, type, spacing), `base.css`, `site.css`; markup in `clinic/v2/build.js`; behaviour in `clinic/v2/js/site.js`.
+
+## Redesigns of the other three prospect demos (v2, per site)
+
+`node build.js clinic-v2 <site>` builds the redesign of `midland-skin`, `the-look` or `authentic-aesthetics` (output in `dist/`). Each reads its own `clinic/sites/<site>` config, treatments and images, and brings its own look from `clinic/v2/sites/<site>/`: `variant.js` (home-page layout and wording) and `css/` (tokens, type pairing and layout on top of the shared `components.css`). The existing sites (`node build.js clinic <site>`) are unchanged.
+
+- Cloudflare Pages build commands: `node build.js clinic-v2 midland-skin`, `node build.js clinic-v2 the-look`, `node build.js clinic-v2 authentic-aesthetics`. Output directory `dist`.
+- Midland Skin is booking by request (a form that sends nothing in the draft); The Look and Authentic Aesthetics embed their own booking pages.
+- The Look's category tiles use library stand-in photographs; the salon's own photographs should replace them.
