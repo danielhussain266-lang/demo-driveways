@@ -1,0 +1,120 @@
+/* Hallmark · shape: centred-calm · genre: editorial · theme: brand · redesign: full
+ * paper: oklch(98.4% 0.004 60) · accent: oklch(27% 0.01 295) · display: Cormorant Garamond · body: Jost · hero: Stack · nav: centred-logo · footer: centred · signature: the clinic's own treatment room framed in an arch under a centred headline, the awards straight after · copy: verbatim (the clinic's own treatment names, prices and wording, kept as supplied)
+ * axes: light/soft-serif/chromatic-rose · posture: Restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, the clinic has two real photographs so the six areas are set as quiet cards rather than pictures */
+/* Hallmark · waive 44a · a centred title over the treatment cards · the centred title and the cards it introduces are read together, 64px apart, and share the first screen */
+/* Hallmark · waive 44c · the home page arch photograph and short inner-page title blocks · on the home page the headline, sentence and action sit above the fold and the arch photograph is the second half of the hero, rolling under it; inner pages share their first screen with the content they introduce */
+/* Hallmark · waive 59 · a centred title over the treatment cards · the title and what it introduces are one unit, 64px apart on purpose */
+/* Hallmark · waive 49b · area names and the Instagram handle set as links · a long name such as Rejuvenation & tightening, or the handle @authentic_aesthetics_clinic, wraps in a 320px column by design */
+@import url("./authentic-aesthetics-tokens.css");
+@import url("./base.css");
+@import url("./components.css");
+
+/* ---------- Nav: links on the left, the logo in the middle, the one action on the right ---------- */
+
+.nav-phone { display: none; }
+.band-ink { --color-focus: var(--color-blush); }
+.btn { border-radius: var(--radius-pill); font-weight: 500; }
+.btn:hover { background: var(--color-ink); border-color: var(--color-ink); }
+.nav-links a { white-space: nowrap; }
+@media (min-width: 60.01rem) and (max-width: 75rem) {
+  .nav-book .long { display: none; }
+  .nav-links, .nav-links ul { gap: var(--space-lg); }
+}
+@media (min-width: 60.01rem) {
+  .nav-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; min-height: 104px; }
+  .nav-links { grid-column: 1; grid-row: 1; justify-self: start; margin-inline-start: 0; }
+  .brand { grid-column: 2; grid-row: 1; }
+  .nav-book { grid-column: 3; grid-row: 1; justify-self: end; }
+  .brand img { height: 76px; }
+}
+
+/* ---------- Hero: a centred headline, then the room in an arch ---------- */
+
+.hero { padding-block: var(--space-2xl) var(--space-2xl); min-height: 0; }
+.hero-stack { display: grid; justify-items: center; text-align: center; gap: var(--space-lg); }
+.hero-stack h1 { max-width: 20ch; font-size: var(--text-display); }
+.hero-stack .lead { color: var(--color-ink-2); }
+.hero-stack .actions { justify-content: center; }
+.arch { margin: var(--space-xl) 0 0; width: 100%; }
+.arch img { width: 100%; aspect-ratio: 16 / 7; max-height: 420px; object-fit: cover; object-position: 50% 62%; border-radius: 240px 240px var(--radius-card) var(--radius-card); }
+
+/* ---------- Awards ---------- */
+
+.awards-inner { display: grid; justify-items: center; text-align: center; gap: var(--space-lg); }
+.awards h2 { max-width: 20ch; }
+.awards .lead { color: var(--color-ink-2); }
+.awards .logos { justify-content: center; }
+.awards .logos img { height: 160px; }
+.awards .lead { max-width: 70ch; }
+.awards .fine { text-align: center; }
+.awards-inner { padding-block: var(--space-lg); }
+
+/* ---------- Six areas as quiet cards ---------- */
+
+.centre-head { display: grid; justify-items: center; text-align: center; gap: var(--space-md); margin-bottom: var(--space-2xl); }
+.centre-head .lead { color: var(--color-ink-2); }
+.cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg); }
+.cards a { display: grid; gap: var(--space-sm); align-content: start; height: 100%; min-height: 220px; padding: var(--space-xl); background: var(--color-paper); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); text-decoration: none; transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out); }
+.cards a:hover { background: var(--color-paper-3); border-color: var(--color-blush); }
+.cards .name { font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 600; line-height: 1.1; letter-spacing: var(--tracking-display); }
+.cards .note { color: var(--color-ink-2); }
+.cards .count { margin-top: auto; color: var(--color-rose); font-weight: 500; }
+
+/* ---------- Your first visit ---------- */
+
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); text-align: center; }
+.steps li { display: grid; justify-items: center; gap: var(--space-sm); align-content: start; }
+.steps .n { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: var(--color-blush); color: var(--color-ink); font-family: var(--font-display); font-size: var(--text-xl); font-weight: 600; }
+.steps strong { font-family: var(--font-display); font-size: var(--text-xl); font-weight: 600; }
+.steps li > span:last-child { color: var(--color-ink-2); max-width: 28ch; }
+
+/* ---------- Popular treatments, team and hours ---------- */
+
+.popular .rows .what { font-size: var(--text-lg); font-family: var(--font-body); letter-spacing: 0; }
+.popular .rows li:first-child { border-top-color: var(--color-ink); }
+.team-list { list-style: none; margin: var(--space-md) 0 0; padding: 0; }
+.team-list li { display: grid; gap: var(--space-3xs); padding-block: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.team-list li:first-child { border-top: var(--rule-hair) solid var(--color-ink); }
+.team-list .who { font-family: var(--font-display); font-size: var(--text-xl); font-weight: 600; }
+.team-list .role { color: var(--color-ink-2); }
+.hours { display: grid; margin: var(--space-md) 0 0; border-top: var(--rule-hair) solid var(--color-ink); }
+.hours div { display: flex; justify-content: space-between; gap: var(--space-md); padding-block: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.hours dt { font-weight: 500; }
+.hours dd { margin: 0; color: var(--color-ink-2); }
+
+/* ---------- Inner pages: centred titles, treatments as soft cards ---------- */
+
+.page-head { text-align: center; padding-block: var(--space-2xl) var(--space-xl); }
+.page-head h1, .page-head .lead { margin-inline: auto; }
+.crumbs { justify-content: center; }
+.filters { justify-content: center; }
+.filters button { border-radius: var(--radius-pill); }
+.search input { margin-inline: auto; }
+.search { justify-items: center; }
+.search-status { text-align: center; }
+.menu-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md) var(--gap-columns); }
+.menu-row li { border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper); overflow: hidden; }
+.menu-row a { padding: var(--space-lg); height: 100%; }
+.tr-group > h2 { border-bottom: 0; text-align: center; margin-inline: auto; padding-bottom: var(--space-lg); }
+
+/* ---------- Footer, centred ---------- */
+
+.footer { text-align: center; }
+.footer-grid > * { grid-column: 1 / -1; }
+.footer-brand { justify-items: center; }
+.footer-brand img { height: 80px; }
+.footer-cols { justify-items: center; text-align: center; }
+.footer-base { justify-content: center; }
+
+@media (max-width: 60rem) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps { grid-template-columns: 1fr; }
+  .menu-row { grid-template-columns: 1fr; }
+  .arch img { border-radius: 120px 120px var(--radius-card) var(--radius-card); aspect-ratio: 4 / 3; }
+  .nav-inner { justify-content: space-between; }
+}
+@media (max-width: 40rem) {
+  .cards { grid-template-columns: 1fr; }
+  .arch img { border-radius: 72px 72px var(--radius-card) var(--radius-card); }
+}

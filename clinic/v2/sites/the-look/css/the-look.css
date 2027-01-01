@@ -1,0 +1,100 @@
+/* Hallmark · shape: bold-stage · genre: playful · theme: brand · redesign: full
+ * paper: oklch(97.6% 0.01 20) · accent: oklch(40% 0.16 345) · display: Bricolage Grotesque · body: Figtree · hero: Stage · nav: edge-aligned · footer: mast · signature: the price board, ten popular prices set large in two columns under the plum hero · copy: verbatim (the salon's own treatment names, prices and wording, kept as supplied)
+ * axes: light+dark-bands/expressive-grotesque/chromatic-plum · posture: Bold · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, the salon's own pictures are one portrait and one shopfront, so the eight category tiles use library stand-ins that its own photographs should replace */
+/* Hallmark · waive 44a · a plum title band over the price list · the plum band and the prices under it are one unit and share the first screen, as a Banner does */
+/* Hallmark · waive 44c · a plum title band over the price list · the first screen holds the title block and the start of its content, so nothing is hidden below the fold */
+/* Hallmark · waive 59 · a plum title band over the price list · the title and what it introduces are one unit, 64px apart on purpose */
+/* Hallmark · waive 77 · category pages with a single treatment, e.g. Laser hair removal · the salon lists one treatment under that area, so the page is one row and the close band, with nothing invented to fill it */
+/* Hallmark · waive 49b · area names as links on the treatments page · area names such as Threading & waxing are headings set as links, and a long name wraps in a 320px column by design */
+@import url("./the-look-tokens.css");
+@import url("./base.css");
+@import url("./components.css");
+
+/* ---------- Nav: a plum bar, because the salon's logo is white ---------- */
+
+/* On the dark plum bands the focus ring is the pink, so it still shows */
+.nav, .hero, .band-plum, .band-ink, .page-head, .footer { --color-focus: var(--color-pink); }
+
+.nav { background: var(--color-plum); border-bottom: 0; }
+.nav-links a { color: var(--color-paper-3); }
+.nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--color-paper); border-bottom-color: var(--color-pink); }
+.brand img { height: 52px; }
+.nav-toggle { color: var(--color-paper); border-color: var(--color-pink); }
+.btn { border-radius: var(--radius-pill); }
+/* One button recipe on every plum surface: pink, turning white on hover */
+.nav .btn, .hero .btn, .btn-pink { background: var(--color-pink); border-color: var(--color-pink); color: var(--color-plum); }
+.nav .btn:hover, .hero .btn:hover, .btn-pink:hover { background: var(--color-paper); border-color: var(--color-paper); }
+.btn-paper { color: var(--color-plum); }
+
+/* ---------- Hero: big type beside the salon's portrait, on plum ---------- */
+
+.hero { background: var(--color-plum); color: var(--color-paper); padding-block: var(--space-2xl) var(--space-3xl); min-height: 0; }
+@media (min-width: 60.01rem) { .hero { min-height: calc(100dvh - 130px); display: grid; align-items: center; } }
+.hero-grid { align-items: center; }
+.hero-copy { align-self: end; align-content: end; }
+.hero-copy h1 { color: var(--color-paper); max-width: 14ch; font-size: clamp(2.5rem, 4.2vw + 1rem, 5rem); }
+.hero-copy .lead { color: var(--color-paper-3); }
+.hero .link { color: var(--color-pink); }
+.hero .link:hover { color: var(--color-paper); }
+.hero-photo { margin: 0; min-width: 0; }
+.hero-photo img { width: 100%; max-height: 660px; aspect-ratio: 1; object-fit: cover; border-radius: calc(var(--radius-card) * 1.6); }
+
+/* ---------- The price board ---------- */
+
+.board-head { align-items: end; margin-bottom: var(--space-xl); }
+.board-head h2 { max-width: 14ch; }
+.board-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(var(--gap-columns) * 2); }
+.board { list-style: none; margin: 0; padding: 0; }
+.board li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-md); align-items: baseline; padding-block: var(--space-md); border-bottom: 3px dotted var(--color-rule); }
+.board .what { font-size: var(--text-xl); font-weight: 500; line-height: 1.25; }
+.board .cost { font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 700; color: var(--color-accent); letter-spacing: var(--tracking-display); }
+.boards .rows-foot { padding-top: var(--space-xl); }
+
+/* ---------- Treatment tiles, with pictures ---------- */
+
+.tiles-sec { background: var(--color-paper-2); }
+.tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-lg); }
+.tiles a { display: grid; align-content: start; gap: var(--space-2xs); height: 100%; padding-bottom: var(--space-md); text-decoration: none; background: var(--color-paper); border-radius: var(--radius-card); overflow: hidden; transition: background-color var(--dur-micro) var(--ease-out); }
+.tiles a:hover { background: var(--color-paper-3); }
+.tiles img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: var(--space-xs); }
+.tiles .name { padding-inline: var(--space-md); font-family: var(--font-display); font-size: var(--text-title); font-weight: 700; letter-spacing: var(--tracking-display); line-height: 1.15; }
+.tiles .note { padding-inline: var(--space-md); color: var(--color-ink-2); font-size: var(--text-sm); }
+.tiles .count { padding-inline: var(--space-md); color: var(--color-accent); font-size: var(--text-sm); font-weight: 700; }
+
+/* ---------- Plum band with the shopfront ---------- */
+
+.band-plum { background: var(--color-plum); color: var(--color-paper); }
+.band-plum .lead { color: var(--color-paper-3); }
+.shop { margin: 0; min-width: 0; }
+.shop img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-card); }
+.about-sec .grid { align-items: center; }
+
+/* ---------- Close band, inner pages and footer ---------- */
+
+.band-ink .btn-paper { color: var(--color-plum); }
+.page-head { background: var(--color-plum); color: var(--color-paper); padding-block: var(--space-2xl); }
+.page-head h1 { color: var(--color-paper); }
+.page-head .lead, .page-head .crumbs, .page-head .crumbs a { color: var(--color-paper-3); }
+.page-head + .sec-tight { margin-top: var(--space-2xl); }
+.filters button { border-radius: var(--radius-pill); }
+.menu-row .price { padding: var(--space-3xs) var(--space-sm); background: var(--color-paper-2); border-radius: var(--radius-pill); color: var(--color-accent); }
+.footer { background: var(--color-plum); color: var(--color-paper-3); }
+.footer a, .footer h2 { color: var(--color-paper); }
+.footer small, .footer small a { color: var(--color-paper-3); }
+.footer-base { border-top-color: color-mix(in oklab, var(--color-paper) 25%, transparent); }
+
+@media (min-width: 60.01rem) and (max-width: 75rem) {
+  .nav-book .long, .nav-phone { display: none; }
+  .nav-links, .nav-links ul { gap: var(--space-lg); }
+}
+.nav-links a { white-space: nowrap; }
+@media (max-width: 60rem) {
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .board-cols { grid-template-columns: 1fr; }
+  .hero-photo img { max-height: 420px; }
+}
+@media (max-width: 40rem) {
+  .tiles { grid-template-columns: 1fr; }
+  .board .what { font-size: var(--text-lg); }
+}
