@@ -1,0 +1,15 @@
+@import url("./scale.css");
+/* Midland Skin: the ink and gold of its logo, sampled from logo.png (#070F17, #A88956) and its navy from the clinic's site palette */
+:root {
+  --color-paper: oklch(98.2% 0.004 85); --color-paper-2: oklch(95.8% 0.007 85); --color-paper-3: oklch(92.5% 0.01 85);
+  --color-ink: oklch(17% 0.03 250); --color-ink-2: oklch(33% 0.035 252); --color-muted: oklch(46% 0.02 250);
+  --color-rule: oklch(86% 0.01 85);
+  --color-accent: oklch(30% 0.075 255); --color-accent-ink: oklch(98.2% 0.004 85); --color-focus: oklch(50% 0.16 255);
+  --color-gold: oklch(47% 0.085 75); --color-gold-soft: oklch(64% 0.085 78);
+  --font-display: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif; --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif; --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+  --radius-card: 2px; --display-weight: 500; --tracking-display: -0.025em;
+  --weight-strong: 600;
+  --font-outlier: var(--font-body); --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
+  --color-wa: oklch(48% 0.14 155); --color-wa-ink: oklch(98% 0.01 155);
+  --container: 1360px;
+}

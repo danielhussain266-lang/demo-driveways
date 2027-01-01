@@ -42,7 +42,8 @@ if (process.argv[2] === "clinic-classic" || process.env.SITE === "clinic-classic
 // same treatments and photos as clinic/sites/edgbaston. It does not change the live version.
 if (process.argv[2] === "clinic-v2" || process.env.SITE === "clinic-v2") {
   fs.rmSync(DIST, { recursive: true, force: true });
-  require("./clinic/v2/build.js").build({ dist: DIST, base: "" });
+  // `node build.js clinic-v2 <site>` builds the redesign of midland-skin, the-look or authentic-aesthetics.
+  require("./clinic/v2/build.js").build({ dist: DIST, base: "", site: process.argv[3] || process.env.CLINIC_SITE || "edgbaston" });
   return;
 }
 

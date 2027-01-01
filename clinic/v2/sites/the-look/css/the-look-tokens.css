@@ -1,0 +1,15 @@
+@import url("./scale.css");
+/* The Look: plum, magenta and pink, from the clinic's own site palette (#3F0F31, #7A1E5E, #E4B4C8) and the pink of its logo */
+:root {
+  --color-paper: oklch(97.6% 0.01 20); --color-paper-2: oklch(94% 0.02 350); --color-paper-3: oklch(90% 0.03 350);
+  --color-ink: oklch(22% 0.06 335); --color-ink-2: oklch(36% 0.06 335); --color-muted: oklch(46% 0.04 340);
+  --color-rule: oklch(87% 0.025 350);
+  --color-accent: oklch(40% 0.16 345); --color-accent-ink: oklch(98% 0.01 350); --color-focus: oklch(50% 0.2 345);
+  --color-plum: oklch(26% 0.09 340); --color-pink: oklch(82% 0.08 358);
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif; --font-body: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --radius-card: 20px; --display-weight: 700; --tracking-display: -0.03em;
+  --weight-strong: 700;
+  --font-outlier: var(--font-body); --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
+  --color-wa: oklch(48% 0.14 155); --color-wa-ink: oklch(98% 0.01 155);
+  --container: 1400px;
+}

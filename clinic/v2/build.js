@@ -10,7 +10,6 @@ const fs   = require("fs");
 const path = require("path");
 
 const SRC  = __dirname;
-const SITE = path.join(SRC, "..", "sites", "edgbaston");
 
 function writeFile(filePath, content) {
   fs.mkdirSync(path.dirname(filePath), { recursive: true });
@@ -41,7 +40,11 @@ const t = (s) => esc(tx(s));
 
 const WA_PATH = "M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z";
 
-function build({ dist, base = "" }) {
+// `site` picks the business: clinic/sites/<site> holds its config, treatments and images. Edgbaston is the
+// original redesign. Any other site brings its own clinic/v2/sites/<site>/variant.js: its look, its home page
+// and any wording that differs from the Edgbaston defaults.
+function build({ dist, base = "", site = "edgbaston" }) {
+  const SITE    = path.join(SRC, "..", "sites", site);
   const c       = require(path.join(SITE, "site.config.js"));
   const data    = JSON.parse(fs.readFileSync(path.join(SITE, "treatments.json"), "utf8"));
   const details = JSON.parse(fs.readFileSync(path.join(SITE, "treatment-details.json"), "utf8"));
@@ -50,6 +53,34 @@ function build({ dist, base = "" }) {
   const cats    = data.categories;
   const of      = (id) => data.treatments.filter(x => x.cat === id);
   const nTreat  = (n) => `${n} ${n === 1 ? "treatment" : "treatments"}`;
+
+  // ── the look of this site, and the wording that differs from the Edgbaston defaults ──
+  const V = Object.assign({
+    theme: "navy", css: "site.css", schemaType: "MedicalClinic", colourSwitch: true,
+    logo: { w: 120, h: 40, fw: 132, fh: 44 },
+    fontLinks: `  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link href="https://api.fontshare.com/v2/css?f[]=erode@400&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&amp;display=swap" rel="stylesheet" />
+  <script>try{var th=localStorage.getItem("clinic-theme");if(th==="navy"||th==="teal")document.documentElement.setAttribute("data-theme",th)}catch(e){}</script>`,
+  }, site === "edgbaston" ? {} : require(path.join(SRC, "sites", site, "variant.js")).look);
+  const K = Object.assign({
+    place: "Edgbaston", owner: "the clinic",
+    nav: [["/treatments/", "Treatments"], ["/book/", "Book online"], ["/about/", "About"], ["/contact/", "Contact"]],
+    navBook: ["Book", " a consultation"], bookLabel: "Book a consultation",
+    closeHead: "Not sure where to start?", closeText: "Book a consultation and talk it through with a member of the team, or ask for a call back.",
+    footerLine: "Private medical and aesthetics clinic in Edgbaston, Birmingham.",
+    treatmentsLead: "Choose an area, or search the full list. Prices are shown where the clinic publishes them. Everything else is discussed at a consultation.",
+    searchHint: "For example IV, peel or GP",
+    bookDescription: `Book a consultation at ${c.BUSINESS_NAME} online. Choose a consultation, a practitioner and a time.`,
+    bookTitle: "Book a consultation", bookLead: "Choose a consultation, pick a practitioner and a time that suits you. Your booking is made with the clinic directly.",
+    pricesTitle: "Consultation prices", pricesNote: "Prices as listed on the clinic\u2019s booking page, including tax where applicable.",
+    aboutTitle: "Look and feel great for life", aboutImage: c.HERO_IMAGE, aboutAlt: "The reception and consultation area at the clinic",
+    teamHead: "Practitioners you can book with", teamLead: "As listed on the clinic\u2019s booking page. Photos and profiles to come.",
+    contactLead: "The quickest way to see someone is to book a consultation online. For anything else, call, message us, or ask for a call back.",
+    fineFrom: "Prices as published by the clinic.",
+  }, site === "edgbaston" ? {} : require(path.join(SRC, "sites", site, "variant.js")).copy(c));
 
   // ── WhatsApp (the clinic's options, a sample number in the draft) ──
   const waOn   = !!(c.WHATSAPP_NUMBER && (c.WHATSAPP_OPTIONS || []).length);
@@ -69,13 +100,13 @@ function build({ dist, base = "" }) {
 </div>`;
 
   // ── shared page parts ──
-  const NAV = [["/treatments/", "Treatments"], ["/book/", "Book online"], ["/about/", "About"], ["/contact/", "Contact"]];
+  const NAV = K.nav;
 
   function head({ title, description, canonical }) {
-    const schema = { "@context": "https://schema.org", "@type": "MedicalClinic", name: c.BUSINESS_NAME, telephone: c.PHONE, email: c.EMAIL,
+    const schema = { "@context": "https://schema.org", "@type": V.schemaType, name: c.BUSINESS_NAME, telephone: c.PHONE, email: c.EMAIL,
       address: { "@type": "PostalAddress", streetAddress: c.ADDRESS_LINES[0], addressLocality: c.CITY || "Birmingham", postalCode: c.POSTCODE || "B15 3AU", addressCountry: "GB" } };
     return `<!DOCTYPE html>
-<html lang="en-GB" data-theme="navy">
+<html lang="en-GB" data-theme="${V.theme}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -86,13 +117,8 @@ function build({ dist, base = "" }) {
   <meta property="og:title" content="${esc(title)}" />
   <meta property="og:description" content="${esc(description)}" />
   <meta property="og:type" content="website" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preconnect" href="https://api.fontshare.com" />
-  <link href="https://api.fontshare.com/v2/css?f[]=erode@400&amp;display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&amp;display=swap" rel="stylesheet" />
-  <script>try{var th=localStorage.getItem("clinic-theme");if(th==="navy"||th==="teal")document.documentElement.setAttribute("data-theme",th)}catch(e){}</script>
-  <link rel="stylesheet" href="${u("/css/site.css")}" />
+${V.fontLinks}
+  <link rel="stylesheet" href="${u("/css/" + V.css)}" />
   <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script>
 </head>
 <body>
@@ -105,12 +131,12 @@ function build({ dist, base = "" }) {
     return `${strip()}
 <header class="nav">
   <div class="container nav-inner">
-    <a class="brand" href="${u("/")}" aria-label="${esc(c.BUSINESS_NAME)} home"><img src="${u("/images/logo.png")}" alt="${esc(c.LOGO_ALT)}" width="120" height="40" /></a>
+    <a class="brand" href="${u("/")}" aria-label="${esc(c.BUSINESS_NAME)} home"><img src="${u("/images/logo.png")}" alt="${esc(c.LOGO_ALT)}" width="${V.logo.w}" height="${V.logo.h}" /></a>
     <nav class="nav-links" id="site-nav" aria-label="Main">
       <ul>${NAV.map(([href, label]) => `<li><a href="${u(href)}"${href === current ? ' aria-current="page"' : ""}>${label}</a></li>`).join("")}</ul>
       <a class="nav-phone" href="tel:${esc(c.PHONE_HREF)}">${esc(c.PHONE)}</a>
     </nav>
-    <a class="btn nav-book" href="${u("/book/")}"><span>Book<span class="long"> a consultation</span></span></a>
+    <a class="btn nav-book" href="${u("/book/")}"><span>${K.navBook[0]}<span class="long">${K.navBook[1]}</span></span></a>
     <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false">Menu</button>
   </div>
 </header>`;
@@ -120,11 +146,11 @@ function build({ dist, base = "" }) {
     return `<section class="sec band-ink close">
   <div class="container grid">
     <div class="cols-1-7 head-block">
-      <h2>Not sure where to start?</h2>
-      <p class="lead">Book a consultation and talk it through with a member of the team, or ask for a call back.</p>
+      <h2>${t(K.closeHead)}</h2>
+      <p class="lead">${t(K.closeText)}</p>
     </div>
     <div class="cols-8-12 close-side">
-      <a class="btn btn-paper" href="${u("/book/")}">Book a consultation</a>
+      <a class="btn btn-paper" href="${u("/book/")}">${t(K.bookLabel)}</a>
       <a class="btn btn-outline-paper" href="tel:${esc(c.PHONE_HREF)}">Call ${esc(c.PHONE)}</a>
     </div>
   </div>
@@ -136,19 +162,19 @@ function build({ dist, base = "" }) {
   <div class="container">
     <div class="grid footer-grid">
       <div class="cols-1-5 footer-brand">
-        <a href="${u("/")}" aria-label="${esc(c.BUSINESS_NAME)} home"><img src="${u("/images/logo.png")}" alt="${esc(c.LOGO_ALT)}" width="132" height="44" /></a>
-        <p>Private medical and aesthetics clinic in Edgbaston, Birmingham.</p>
+        <a href="${u("/")}" aria-label="${esc(c.BUSINESS_NAME)} home"><img src="${u("/images/logo.png")}" alt="${esc(c.LOGO_ALT)}" width="${V.logo.fw}" height="${V.logo.fh}" /></a>
+        <p>${t(K.footerLine)}</p>
         ${c.INSTAGRAM_HANDLE ? `<p><a class="link" href="https://www.instagram.com/${esc(c.INSTAGRAM_HANDLE)}/" target="_blank" rel="noopener">@${esc(c.INSTAGRAM_HANDLE)} on Instagram</a></p>` : ""}
       </div>
       <div class="cols-6-12 grid footer-cols" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap-columns)">
         <div class="footer-col"><h2>Visit</h2><p>${c.ADDRESS_LINES.map(esc).join("<br />")}</p></div>
-        <div class="footer-col"><h2>Contact</h2><p><a href="tel:${esc(c.PHONE_HREF)}">${esc(c.PHONE)}</a>${c.EMAIL ? `<br /><a href="mailto:${esc(c.EMAIL)}">${esc(c.EMAIL)}</a>` : ""}</p></div>
+        <div class="footer-col"><h2>Contact</h2><p><a href="tel:${esc(c.PHONE_HREF)}">${esc(c.PHONE)}</a>${c.PHONE_NOTE ? `<br />${t(c.PHONE_NOTE)}` : ""}${c.EMAIL ? `<br /><a href="mailto:${esc(c.EMAIL)}">${esc(c.EMAIL)}</a>` : ""}</p></div>
         <div class="footer-col"><h2>Explore</h2><ul>${NAV.map(([href, label]) => `<li><a href="${u(href)}">${label}</a></li>`).join("")}</ul></div>
       </div>
     </div>
     <div class="footer-base">
       <small>&copy; ${year} ${esc(c.BUSINESS_NAME)}${c.DEMO_NOTICE ? " (draft concept)" : ""}. Draft by <a href="${esc(c.STUDIO_URL)}" target="_blank" rel="noopener">Groundwork Studios</a>.</small>
-      ${c.DEMO_NOTICE ? `<div class="theme-switch" role="group" aria-label="Preview colours"><small>Colours</small><button type="button" data-theme-set="navy" aria-pressed="true">Navy</button><button type="button" data-theme-set="teal" aria-pressed="false">Teal</button></div>` : ""}
+      ${c.DEMO_NOTICE && V.colourSwitch ? `<div class="theme-switch" role="group" aria-label="Preview colours"><small>Colours</small><button type="button" data-theme-set="navy" aria-pressed="true">Navy</button><button type="button" data-theme-set="teal" aria-pressed="false">Teal</button></div>` : ""}
     </div>
   </div>
 </footer>
@@ -214,6 +240,25 @@ ${whatsapp()}
       ${list.map(x => { const meta = [x.mins ? x.mins + " minutes" : "", x.note || ""].filter(Boolean).join(", "); return `<li><span class="what">${t(x.name)}</span><span class="cost num">${t(x.price)}</span>${meta ? `<span class="meta">${t(meta)}</span>` : ""}</li>`; }).join("\n      ")}
     </ul>`;
 
+  // Booking by request (Midland Skin): a form that posts nowhere in the draft
+  function requestForm() {
+    const T = c.TEXT || {};
+    return `<form class="form" id="request-form" novalidate>
+          <h2>${t(T.REQUEST_HEADING || "Request an appointment")}</h2>
+          <p>${t(T.REQUEST_TEXT || "Tell us what you need and the team will confirm your appointment.")}</p>
+          <div class="field"><label for="r-name">Name</label><input type="text" id="r-name" name="name" autocomplete="name" required /></div>
+          <div class="field"><label for="r-phone">Phone number</label><input type="tel" id="r-phone" name="phone" autocomplete="tel" inputmode="tel" required /></div>
+          <div class="field"><label for="r-email">Email</label><input type="email" id="r-email" name="email" autocomplete="email" required /></div>
+          <div class="field"><label for="r-type">Which appointment?</label>
+            <select id="r-type" name="type" required><option value="">Choose one</option>${(c.CONSULTATIONS || []).map(x => `<option>${t(x.name)}</option>`).join("")}<option>Not sure, please advise</option></select></div>
+          <div class="field"><label for="r-note">Anything we should know? (optional)</label><textarea id="r-note" name="note" rows="3"></textarea></div>
+          <div class="actions"><button type="submit" class="btn">${t(T.REQUEST_HEADING || "Request an appointment")}</button></div>
+          <p class="status" id="request-status" role="status" hidden></p>
+          ${c.DEMO_NOTICE ? '<p class="fine">Draft: this form does not send anything yet.</p>' : ""}
+        </form>
+        <p class="fine">Prefer to talk? <a class="link" href="tel:${esc(c.PHONE_HREF)}">Call ${esc(c.PHONE)}</a>${c.PHONE_NOTE ? ` (${t(c.PHONE_NOTE)})` : ""}.</p>`;
+  }
+
   // ── pages ──
 
   function homePage() {
@@ -278,7 +323,7 @@ ${header("/")}
         <ul class="logos" aria-label="Regulators and professional bodies">
           ${a.LOGOS.map(l => `<li><img src="${u(l.src)}" alt="${esc(l.alt)}" loading="lazy" width="236" height="72" /></li>`).join("\n          ")}
         </ul>
-        ${c.DEMO_NOTICE ? `<p class="fine">Draft: the wording and logos are taken from the clinic\u2019s current website, and the clinic must confirm them.</p>` : ""}
+        ${c.DEMO_NOTICE ? `<p class="fine">Draft: the wording and logos are taken from ${K.owner}\u2019s current website, and ${K.owner} must confirm them.</p>` : ""}
       </div>
     </div>
   </section>` : ""}
@@ -318,10 +363,10 @@ ${footer()}`;
   }
 
   function treatmentsPage() {
-    return head({ title: `Treatments | ${c.BUSINESS_NAME}`, description: `All treatments and medical services at ${c.BUSINESS_NAME}, Edgbaston. Search, then book a consultation.`, canonical: "/treatments/" }) + `
+    return head({ title: `Treatments | ${c.BUSINESS_NAME}`, description: `All treatments${site === "edgbaston" ? " and medical services" : ""} at ${c.BUSINESS_NAME}, ${K.place}. Search, then ${K.bookLabel.toLowerCase()}.`, canonical: "/treatments/" }) + `
 ${header("/treatments/")}
 <main id="main">
-  ${pageHead({ title: "Everything we offer", lead: "Choose an area, or search the full list. Prices are shown where the clinic publishes them. Everything else is discussed at a consultation." })}
+  ${pageHead({ title: "Everything we offer", lead: K.treatmentsLead })}
   <section class="sec-tight" style="padding-top:0">
     <div class="container">
       <div class="tools">
@@ -331,7 +376,7 @@ ${header("/treatments/")}
         </div>
         <div class="field search">
           <label for="tr-search">Search treatments</label>
-          <input type="search" id="tr-search" placeholder="For example IV, peel or GP" autocomplete="off" />
+          <input type="search" id="tr-search" placeholder="${esc(K.searchHint)}" autocomplete="off" />
         </div>
         <p class="search-status" id="tr-status" role="status" aria-live="polite"></p>
       </div>
@@ -349,7 +394,7 @@ ${footer()}`;
   }
 
   function categoryPage(k) {
-    return head({ title: `${k.name} | ${c.BUSINESS_NAME}`, description: `${k.name} at ${c.BUSINESS_NAME}, Edgbaston. ${c.CATEGORY_BLURBS[k.id]}`, canonical: `/treatments/${k.id}/` }) + `
+    return head({ title: `${k.name} | ${c.BUSINESS_NAME}`, description: `${k.name} at ${c.BUSINESS_NAME}, ${K.place}. ${c.CATEGORY_BLURBS[k.id]}`, canonical: `/treatments/${k.id}/` }) + `
 ${header("/treatments/")}
 <main id="main">
   ${pageHead({ crumbs: `<a href="${u("/treatments/")}">Treatments</a> <span aria-hidden="true">/</span> <span>${t(k.name)}</span>`, title: k.name, lead: c.CATEGORY_BLURBS[k.id] })}
@@ -371,7 +416,7 @@ ${footer()}`;
     const d = details[x.slug] || { intro: [], facts: {}, faqs: [] };
     const f = d.facts || {};
     const rows = [["Price", x.price || "On consultation"], f.time ? ["Treatment time", f.time] : null, f.downtime ? ["Downtime", f.downtime] : null, f.risks ? ["Possible effects", f.risks] : null, ...(d.factsList || []).map(r => [r[0], r[1]])].filter(Boolean);
-    return head({ title: `${x.name} | ${c.BUSINESS_NAME}`, description: tx((d.intro || [])[0] || `${x.name} at ${c.BUSINESS_NAME}, Edgbaston.`).slice(0, 155), canonical: `/treatments/${x.cat}/${x.slug}/` }) + `
+    return head({ title: `${x.name} | ${c.BUSINESS_NAME}`, description: tx((d.intro || [])[0] || `${x.name} at ${c.BUSINESS_NAME}, ${K.place}.`).slice(0, 155), canonical: `/treatments/${x.cat}/${x.slug}/` }) + `
 ${header("/treatments/")}
 <main id="main">
   ${pageHead({ crumbs: `<a href="${u("/treatments/")}">Treatments</a> <span aria-hidden="true">/</span> <a href="${u("/treatments/" + k.id + "/")}">${t(k.name)}</a> <span aria-hidden="true">/</span> <span>${t(x.name)}</span>`, title: x.name })}
@@ -384,18 +429,18 @@ ${header("/treatments/")}
         <ul class="price-list">
           ${x.prices.map(r => `<li><span>${t(r.label)}${r.note ? ` <small>${t(r.note)}</small>` : ""}</span><strong class="num">${t(r.price)}</strong></li>`).join("\n          ")}
         </ul>
-        <p class="fine">Prices as published by the clinic.</p>` : ""}
+        <p class="fine">${t(K.fineFrom)}</p>` : ""}
         ${(d.faqs || []).length ? `<h2>Common questions</h2>
         <div class="faq">
           ${d.faqs.map(q => `<details><summary>${t(q.q)}</summary><p>${t(q.a)}</p></details>`).join("\n          ")}
         </div>` : ""}
-        <p class="fine">${c.DEMO_NOTICE ? "Draft: this text is the clinic\u2019s own wording from their website, and the clinic should check and approve it. " : ""}${x.orig ? `<a class="link" href="${esc(x.orig)}" target="_blank" rel="noopener">See it on their current website</a>` : ""}</p>
+        <p class="fine">${c.DEMO_NOTICE ? `Draft: this text is ${K.owner}\u2019s own wording from their website, and ${K.owner} should check and approve it. ` : ""}${x.orig ? `<a class="link" href="${esc(x.orig)}" target="_blank" rel="noopener">See it on their current website</a>` : ""}</p>
       </div>
       <aside class="cols-9-12 aside" aria-label="At a glance">
         <p class="aside-title">At a glance</p>
         <dl>${rows.map(r => `<div><dt>${t(r[0])}</dt><dd>${t(r[1])}</dd></div>`).join("")}</dl>
         <div class="stack">
-          <a class="btn" href="${u("/book/")}">Book a consultation</a>
+          <a class="btn" href="${u("/book/")}">${t(K.bookLabel)}</a>
           ${waOn ? `<a class="btn btn-line" href="${esc(waAbout(x.name))}" target="_blank" rel="noopener">Ask about this on WhatsApp</a>` : ""}
         </div>
       </aside>
@@ -407,21 +452,21 @@ ${footer()}`;
   }
 
   function bookPage() {
-    return head({ title: `Book Online | ${c.BUSINESS_NAME}`, description: `Book a consultation at ${c.BUSINESS_NAME} online. Choose a consultation, a practitioner and a time.`, canonical: "/book/" }) + `
+    return head({ title: `Book Online | ${c.BUSINESS_NAME}`, description: K.bookDescription, canonical: "/book/" }) + `
 ${header("/book/")}
 <main id="main">
-  ${pageHead({ title: "Book a consultation", lead: "Choose a consultation, pick a practitioner and a time that suits you. Your booking is made with the clinic directly." })}
+  ${pageHead({ title: K.bookTitle, lead: K.bookLead })}
   <section class="sec-tight" style="padding-top:0">
     <div class="container grid book-grid">
       <div class="cols-1-7 book-main">
         ${c.BOOKING_NOTE ? `<p class="note-box">${t(c.BOOKING_NOTE)}</p>` : ""}
-        <div class="frame"><iframe id="book-iframe" title="Online booking for ${esc(c.BUSINESS_NAME)}" src="${esc(c.BOOKING_URL)}" scrolling="no" loading="lazy"></iframe></div>
-        <p class="fine">Having trouble? <a class="link" href="${esc(c.BOOKING_URL)}" target="_blank" rel="noopener">Open the booking page in a new tab</a> or <a class="link" href="tel:${esc(c.PHONE_HREF)}">call ${esc(c.PHONE)}</a>.</p>
+        ${c.BOOKING_MODE === "request" ? requestForm() : `<div class="frame"><iframe id="book-iframe" title="Online booking for ${esc(c.BUSINESS_NAME)}" src="${esc(c.BOOKING_URL)}" scrolling="no" loading="lazy"></iframe></div>
+        <p class="fine">Having trouble? <a class="link" href="${esc(c.BOOKING_URL)}" target="_blank" rel="noopener">Open the booking page in a new tab</a> or <a class="link" href="tel:${esc(c.PHONE_HREF)}">call ${esc(c.PHONE)}</a>.</p>`}
       </div>
       <aside class="cols-9-12 aside" id="prices" aria-label="Consultation prices">
-        <p class="aside-title">Consultation prices</p>
+        <p class="aside-title">${t(K.pricesTitle)}</p>
         ${consultRows(c.CONSULTATIONS)}
-        <p class="fine">Prices as listed on the clinic\u2019s booking page, including tax where applicable.</p>
+        <p class="fine">${t(K.pricesNote)}</p>
         <p>Prefer to talk? Call <a class="link" href="tel:${esc(c.PHONE_HREF)}">${esc(c.PHONE)}</a>, or <a class="link" href="${u("/contact/")}#callback">request a call back</a>.</p>
       </aside>
     </div>
@@ -434,10 +479,10 @@ ${footer()}`;
     return head({ title: `About | ${c.BUSINESS_NAME}`, description: c.ABOUT_INTRO, canonical: "/about/" }) + `
 ${header("/about/")}
 <main id="main">
-  ${pageHead({ title: "Look and feel great for life", lead: c.ABOUT_INTRO })}
+  ${pageHead({ title: K.aboutTitle, lead: c.ABOUT_INTRO })}
   <section class="sec-tight" style="padding-top:0">
     <div class="container grid" style="align-items:start">
-      <figure class="room cols-1-7"><img src="${u(c.HERO_IMAGE)}" alt="The reception and consultation area at the clinic" width="1800" height="1000" loading="lazy" style="aspect-ratio:4/3" /></figure>
+      <figure class="room cols-1-7"><img src="${u(K.aboutImage)}" alt="${esc(K.aboutAlt)}" width="1800" height="1000" loading="lazy" style="aspect-ratio:4/3" /></figure>
       <div class="cols-8-12 prose">
         ${c.ABOUT_TEXT.map((p, i) => `<p${i === c.ABOUT_TEXT.length - 1 && c.DEMO_NOTICE ? ' class="fine"' : ""}>${t(p)}</p>`).join("\n        ")}
       </div>
@@ -445,7 +490,7 @@ ${header("/about/")}
   </section>
   ${(c.TEAM || []).length ? `<section class="sec band">
     <div class="container grid">
-      <div class="cols-1-5 head-block"><h2>Practitioners you can book with</h2><p class="lead">As listed on the clinic\u2019s booking page. Photos and profiles to come.</p></div>
+      <div class="cols-1-5 head-block"><h2>${t(K.teamHead)}</h2><p class="lead">${t(K.teamLead)}</p></div>
       <ul class="cols-7-12 team">
         ${c.TEAM.map(m => `<li><span class="who">${t(m.name)}</span><span class="role">${t(m.role)}</span></li>`).join("\n        ")}
       </ul>
@@ -461,13 +506,13 @@ ${footer()}`;
     return head({ title: `Contact | ${c.BUSINESS_NAME}`, description: `Contact ${c.BUSINESS_NAME} at ${c.ADDRESS_LINES.join(", ")}. Phone, email, call back request and online booking.`, canonical: "/contact/" }) + `
 ${header("/contact/")}
 <main id="main">
-  ${pageHead({ title: "Get in touch", lead: "The quickest way to see someone is to book a consultation online. For anything else, call, message us, or ask for a call back." })}
+  ${pageHead({ title: "Get in touch", lead: K.contactLead })}
   <section class="sec-tight" style="padding-top:0">
     <div class="container grid" style="align-items:start;row-gap:var(--space-2xl)">
       <div class="cols-1-5" style="display:grid;gap:var(--space-xl)">
         <dl class="facts">
           <div><dt>Where we are</dt><dd>${c.ADDRESS_LINES.map(esc).join("<br />")}</dd></div>
-          <div><dt>Talk to us</dt><dd><a href="tel:${esc(c.PHONE_HREF)}">${esc(c.PHONE)}</a>${c.EMAIL ? `<br /><a href="mailto:${esc(c.EMAIL)}">${esc(c.EMAIL)}</a>` : ""}</dd></div>
+          <div><dt>Talk to us</dt><dd><a href="tel:${esc(c.PHONE_HREF)}">${esc(c.PHONE)}</a>${c.PHONE_NOTE ? `<br />${t(c.PHONE_NOTE)}` : ""}${c.EMAIL ? `<br /><a href="mailto:${esc(c.EMAIL)}">${esc(c.EMAIL)}</a>` : ""}</dd></div>
           ${(c.HOURS || []).length ? `<div><dt>Opening hours</dt><dd>${c.HOURS.map(h => `${t(h[0])}: ${t(h[1])}`).join("<br />")}</dd></div>` : ""}
         </dl>
         ${waOn ? `<div><p class="aside-title">Message us on WhatsApp</p>${waList()}</div>` : ""}
@@ -494,7 +539,11 @@ ${footer()}`;
   }
 
   // ── write ──
-  writeFile(path.join(dist, "index.html"),            homePage());
+  // A site with its own variant builds its own home page from the same helpers.
+  const ctx = { c, K, V, t, esc, tx, u, data, details, cats, of, nTreat, head, header, footer, closeBand, pageHead, menuRow, summaryOf, detailHref,
+    consultRows, mapEmbed, instagramSection, waOn, waList, waLink, year };
+  const home = site === "edgbaston" ? homePage : () => require(path.join(SRC, "sites", site, "variant.js")).home(ctx);
+  writeFile(path.join(dist, "index.html"),            home());
   writeFile(path.join(dist, "treatments/index.html"), treatmentsPage());
   cats.forEach(k => writeFile(path.join(dist, `treatments/${k.id}/index.html`), categoryPage(k)));
   data.treatments.forEach(x => writeFile(path.join(dist, `treatments/${x.cat}/${x.slug}/index.html`), treatmentPage(x)));
@@ -502,9 +551,10 @@ ${footer()}`;
   writeFile(path.join(dist, "about/index.html"),      aboutPage());
   writeFile(path.join(dist, "contact/index.html"),    contactPage());
   copyDir(path.join(SRC, "css"), path.join(dist, "css"));
+  copyDir(path.join(SRC, "sites", site, "css"), path.join(dist, "css"));
   copyDir(path.join(SRC, "js"),  path.join(dist, "js"));
   copyDir(path.join(SITE, "images"), path.join(dist, "images"));
-  console.log(`\u2705 Clinic redesign build complete \u2192 ${path.relative(process.cwd(), dist) || "."} (${data.treatments.length} treatments)`);
+  console.log(`\u2705 Clinic redesign build complete (${site}) \u2192 ${path.relative(process.cwd(), dist) || "."} (${data.treatments.length} treatments)`);
 }
 
 module.exports = { build };

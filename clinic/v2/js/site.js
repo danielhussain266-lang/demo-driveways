@@ -103,7 +103,8 @@
 
   /* Forms that post nowhere yet (draft): say so, send nothing */
   [['callback', 'callback-status', 'Thanks, we have your details. A member of the team will call you back.'],
-   ['signup-form', 'signup-status', 'Thanks, you are on the list.']].forEach(function (f) {
+   ['signup-form', 'signup-status', 'Thanks, you are on the list.'],
+   ['request-form', 'request-status', 'Thanks, your request has been received. The team will be in touch to confirm your appointment.']].forEach(function (f) {
     var form = $(f[0]);
     if (!form) return;
     form.addEventListener('submit', function (e) {
